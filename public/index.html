@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-BD">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5ef">
+    <title>Lumina Market — Bangladesh, made closer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">Thoughtful finds, rooted in Bangladesh <span>Demo courier choices at checkout · Prices in ৳ BDT</span></div>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Lumina Market home"><span class="brand-mark">l</span> lumina<span class="wordmark-light">market</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop all</a>
+        <a href="#local-approach">Our promise</a>
+        <a href="#help">Need a hand?</a>
+      </nav>
+      <div class="header-actions">
+        <span id="account-label" class="account-label"></span>
+        <button id="account-button" class="icon-button" aria-label="Account">♙</button>
+        <a class="cart-link" href="#cart">Bag <span id="cart-count">0</span></a>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="story">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Local inspiration · thoughtful everyday goods</p>
+          <h1>Good things,<br><em>closer to home.</em></h1>
+          <p class="hero-text">A considered edit of Bangladesh-inspired pantry favourites and everyday craft. Find something lovely, priced in taka and measured for real life.</p>
+          <a class="button button-dark" href="#shop">Explore the collection <span>↗</span></a>
+          <div class="hero-note"><span class="note-stars">★★★★★</span> Small finds, thoughtful details, local demo</div>
+        </div>
+        <div class="hero-art" aria-label="Still life of carefully chosen everyday goods">
+          <div class="art-sun"></div><div class="art-shape art-shape-one"></div><div class="art-shape art-shape-two"></div>
+          <div class="art-cup"><div class="cup-handle"></div><div class="cup-rim"></div></div>
+          <div class="art-book"><div></div><i></i><i></i><i></i></div>
+          <div class="art-stem">✳</div>
+          <span class="art-caption">A LITTLE CLOSER TO HOME · BANGLADESH</span>
+        </div>
+        <div class="hero-index">01 <span></span> 04</div>
+      </section>
+      <section class="category-section" id="local-approach">
+        <div class="section-heading">
+          <div><p class="eyebrow">From near and far across Bangladesh</p><h2>Find your <em>favourite.</em></h2></div>
+          <p class="section-aside">A small collection inspired by the flavours,<br>materials, and makers around us.</p>
+        </div>
+        <div class="category-grid">
+          <button class="category-card category-pantry" data-category-filter="Pantry"><span class="category-art">✳</span><span class="category-card-copy"><strong>Pantry favourites</strong><small>Tea, spice & sweet things</small></span><span class="category-arrow">↗</span></button>
+          <button class="category-card category-textiles" data-category-filter="Textiles"><span class="category-art">◒</span><span class="category-card-copy"><strong>Woven in spirit</strong><small>Useful pieces for every day</small></span><span class="category-arrow">↗</span></button>
+          <button class="category-card category-tableware" data-category-filter="Tableware"><span class="category-art">◉</span><span class="category-card-copy"><strong>Tea-time tableware</strong><small>Made for a slower sip</small></span><span class="category-arrow">↗</span></button>
+        </div>
+      </section>
+      <section class="shop-section" id="shop">
+        <div class="section-heading">
+          <div><p class="eyebrow">The Bangladesh edit</p><h2>Everyday <em>favourites.</em></h2></div>
+          <p class="section-aside">Search, filter, and find your next<br>little thing. All prices in Bangladeshi taka.</p>
+        </div>
+        <div class="toolbar">
+          <label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Find something lovely..." aria-label="Search products"></label>
+          <div class="filter-group">
+            <label><span class="sr-only">Category</span><select id="category-filter"><option value="">All categories</option></select></label>
+            <label><span class="sr-only">Maximum price</span><select id="price-filter"><option value="">Any price</option><option value="500">Under ৳500</option><option value="900">Under ৳900</option><option value="1500">Under ৳1,500</option></select></label>
+            <label><span class="sr-only">Minimum rating</span><select id="rating-filter"><option value="0">Any rating</option><option value="4.5">4.5★ & up</option><option value="4.8">4.8★ & up</option></select></label>
+            <label><span class="sr-only">Sort products</span><select id="sort-filter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
+          </div>
+        </div>
+        <div class="catalog-meta"><span id="result-count">Finding your favourites...</span><span>Sample collection · Prices in BDT</span></div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+      <section class="promise-strip">
+        <div><span class="promise-icon">৳</span><p><strong>Prices in taka</strong><br>Clear BDT pricing throughout.</p></div>
+        <div><span class="promise-icon">kg</span><p><strong>Choose your amount</strong><br>Loose goods by the quarter kilo.</p></div>
+        <div><span class="promise-icon">↗</span><p><strong>Choose a courier</strong><br>Demo service selection at checkout.</p></div>
+      </section>
+      <section class="checkout-section" id="cart">
+        <div class="section-heading cart-heading"><div><p class="eyebrow">Your thoughtful finds</p><h2>Your <em>bag.</em></h2></div><span class="secure-note">Local demo checkout · no payment collected</span></div>
+        <div class="checkout-layout"><div id="cart-items" class="cart-items"></div><form id="checkout-form" class="checkout-card">
+          <div class="checkout-card-title"><span>01</span><h3>Delivery across Bangladesh</h3></div>
+          <label>Recipient name<input name="recipient" autocomplete="name" required></label>
+          <label>Mobile number<input name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX or +8801XXXXXXXXX" required></label>
+          <label>Street address<input name="address" autocomplete="street-address" required></label>
+          <div class="form-row"><label>District<input name="district" autocomplete="address-level2" required></label><label>Division<select name="division" autocomplete="address-level1" required><option value="">Choose division</option><option>Barishal</option><option>Chattogram</option><option>Dhaka</option><option>Khulna</option><option>Mymensingh</option><option>Rajshahi</option><option>Rangpur</option><option>Sylhet</option></select></label></div>
+          <label>4-digit postal code<input name="postalCode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" required></label>
+          <label>Courier service
+            <select name="courierService" required>
+              <option value="">Choose a demo service</option>
+              <option value="pathao">Pathao Courier · demo selection</option>
+              <option value="redx">RedX · demo selection</option>
+              <option value="steadfast">Steadfast Courier · demo selection</option>
+            </select>
+          </label>
+          <div class="shipping-disclaimer">Courier choices are saved with the demo order only. No courier API, live availability, delivery fee, or booking is connected.</div>
+          <div class="order-total"><span>Items subtotal (BDT)</span><strong id="cart-total">৳0</strong></div>
+          <button class="button button-dark checkout-button" type="submit">Place demo order <span>→</span></button>
+          <p class="fine-print">This prototype simulates an order. It does not collect card details, quote courier rates, or charge you.</p>
+          <p id="checkout-notice" class="notice" role="status"></p>
+        </form></div>
+      </section>
+      <section class="account-section" id="account-area" hidden>
+        <div class="section-heading"><div><p class="eyebrow">Your account</p><h2>Orders & <em>messages.</em></h2></div><button id="logout-button" class="text-button">Sign out ↗</button></div>
+        <div class="account-columns">
+          <div><div class="subheading"><h3>Order history</h3><span>Follow every little step.</span></div><div id="orders-list" class="orders-list"></div></div>
+          <div class="message-panel" id="help"><div class="subheading"><h3>A note to the shop</h3><span>We’re here to help.</span></div><label id="conversation-label" class="conversation-label" hidden>Customer conversation<select id="conversation-select"></select></label><div id="messages-list" class="messages-list"></div><form id="message-form" class="message-form"><input name="text" maxlength="1000" placeholder="Ask us anything..." required><button aria-label="Send message">↑</button></form></div>
+        </div>
+      </section>
+      <section class="admin-section" id="admin-area" hidden>
+        <div class="section-heading"><div><p class="eyebrow">Behind the scenes</p><h2>Shop <em>studio.</em></h2></div><span class="admin-badge">ADMIN VIEW</span></div>
+        <div class="admin-columns"><form id="product-form" class="admin-form"><h3>Add a product</h3><label>Product name<input name="name" required maxlength="100"></label><div class="form-row"><label>Category<input name="category" required maxlength="40"></label><label>Price (৳ BDT per unit)<input name="price" type="number" step="1" min="1" required></label></div><div class="form-row"><label>Sell by<select id="product-unit" name="unit"><option value="piece">Piece</option><option value="kg">Kilogram (kg)</option></select></label><label>Opening stock<input id="product-stock" name="stock" type="number" min="0" step="1" required></label></div><label>Description<input name="description" required maxlength="240"></label><button class="button button-dark" type="submit">Add to collection <span>+</span></button><p id="admin-notice" class="notice" role="status"></p></form><div><h3>Inventory</h3><div id="inventory-list" class="inventory-list"></div></div></div>
+      </section>
+    </main>
+    <footer><a class="wordmark" href="/"><span class="brand-mark">l</span> lumina<span class="wordmark-light">market</span></a><span>Thoughtful finds, inspired by Bangladesh.</span><span>© <span id="year"></span> Lumina Market</span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="auth-dialog"><form id="auth-form" class="auth-card"><button type="button" class="dialog-close" aria-label="Close">×</button><p class="eyebrow">Welcome to the little things</p><h2 id="auth-title">Come on <em>in.</em></h2><div class="auth-switch"><button type="button" id="login-tab" class="selected">Sign in</button><button type="button" id="register-tab">Create account</button></div><label id="auth-name-label" hidden>Your name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" minlength="10" autocomplete="current-password" required></label><button class="button button-dark auth-submit" type="submit">Sign in <span>→</span></button><p class="fine-print">Passwords need at least 10 characters.</p><p id="auth-notice" class="notice" role="status"></p></form></dialog>
+  </body>
+</html>
