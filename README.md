@@ -7,7 +7,6 @@ Lumina Market is a locally runnable multi-seller marketplace for Bangladesh. Sel
 Requirements: Node.js 18 or newer. There are no packages to install.
 
 ```powershell
-cd "D:\10th\Ai Literacy\project"
 node server.js
 ```
 
