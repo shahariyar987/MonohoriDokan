@@ -1,8 +1,15 @@
 // End-to-end API check against a running server (node server.js). Usage: node scripts/smoke-test.js
 const { check, call, finish } = require("./smoke-helpers");
-const { customerFlow, adminAndSession } = require("./smoke-flows");
+const { customerFlow, adminAndSession, cardPaymentChecks } = require("./smoke-flows");
 
 async function main() {
+  const stats = await call("GET", "/api/stats");
+  check("welcome stats load without login", stats.status === 200 && stats.data.shops >= 3 && Array.isArray(stats.data.categories));
+  check("stats expose no customer data", !("users" in stats.data) && !("orders" in stats.data));
+  const shortPassword = await call("POST", "/api/register", { body: { name: "Short Pass", email: `short${Date.now()}@example.com`, password: "abc123" } });
+  check("short passwords are accepted", shortPassword.status === 201, shortPassword.data.error);
+  const emptyPassword = await call("POST", "/api/register", { body: { name: "No Pass", email: `nopass${Date.now()}@example.com`, password: "" } });
+  check("an empty password is still refused", emptyPassword.status === 400);
   const catalogue = await call("GET", "/api/products");
   check("public catalogue loads without login", catalogue.status === 200 && catalogue.data.products.length >= 9, `products=${catalogue.data.products?.length}`);
   const product = catalogue.data.products[0];
@@ -30,6 +37,7 @@ async function main() {
   check("discounted price is calculated", discounted.data.product.price === Math.round(discounted.data.product.originalPrice * 0.8));
 
   await customerFlow({ seller, product, sylhetTea });
+  await cardPaymentChecks();
   await adminAndSession({ seller });
   finish();
 }

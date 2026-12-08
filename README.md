@@ -26,7 +26,7 @@ Anyone can create a customer account. Seller accounts are created by the admin f
 ## What each role can do
 
 - **Everyone:** browse, search, filter by category, shop, price, and rating, see discounts, open product details, and read reviews.
-- **Customer:** add to a bag (saved to the account), check out (one order per shop), review products they bought (once each), and message shops.
+- **Customer:** add to a bag (saved to the account), check out in four steps (bag → address → payment → ready to ship), track the order's progress, review products they bought (once each), and message shops.
 - **Seller:** add, edit, and remove products in their own shop; set discounts on one product, a whole category, or the whole shop, with an optional end date; update the status of their shop's orders; reply to customer messages.
 - **Admin:** create seller accounts with their shops.
 

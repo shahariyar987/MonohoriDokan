@@ -39,7 +39,7 @@ async function renderOrders(body, placed) {
   const isSeller = state.user.role === "seller";
   const placedIds = placed ? placed.split(",") : [];
   const banner = placedIds.length ? `<p class="success-banner">Order${placedIds.length > 1 ? "s" : ""} ${placedIds.map(escapeHtml).join(", ")} placed. We’ll update the status as your parcel moves.</p>` : "";
-  body.innerHTML = `${banner}${data.orders.length ? data.orders.map((order) => orderCard(order, isSeller)).join("") : '<p class="empty-state">No orders yet. <a href="#/">Start shopping</a>.</p>'}`;
+  body.innerHTML = `${banner}${data.orders.length ? data.orders.map((order) => orderCard(order, isSeller)).join("") : '<p class="empty-state">No orders yet. <a href="#/shop">Start shopping</a>.</p>'}`;
   body.querySelectorAll("[data-status]").forEach((select) => select.addEventListener("change", async () => {
     try {
       await api(`/api/orders/${encodeURIComponent(select.dataset.status)}`, { method: "PATCH", body: { status: select.value } });
@@ -59,5 +59,6 @@ function orderCard(order, isSeller) {
       <div class="order-top"><strong>${escapeHtml(order.id)}</strong><span class="muted">${escapeHtml(order.shopName)} · ${dateLabel(order.createdAt)}</span>${statusControl}</div>
       <ul class="order-items">${order.items.map((item) => `<li>${escapeHtml(item.name)} — ${quantityLabel(item.quantity, item.unit)} × ${money(item.unitPrice)}${item.discountPercent ? ` <span class="discount-badge">-${item.discountPercent}%</span>` : ""} = <strong>${money(item.lineTotal)}</strong></li>`).join("")}</ul>
       <p class="order-foot">Total <strong>${money(order.total)}</strong> · Deliver to ${escapeHtml(order.shipping.recipient)}, ${escapeHtml(order.shipping.district)} ${escapeHtml(order.shipping.postalCode)} · ${escapeHtml(order.payment)}</p>
+      <a class="link-button" href="#/track?order=${encodeURIComponent(order.id)}">Track order</a>
     </article>`;
 }

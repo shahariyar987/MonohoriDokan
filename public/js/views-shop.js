@@ -84,7 +84,7 @@ export async function renderSellers(root) {
         <article class="seller-card">
           <h2>${escapeHtml(shop.name)}</h2>
           <p>${escapeHtml(shop.description || "")}</p>
-          <a class="button button-dark" href="#/?shop=${encodeURIComponent(shop.id)}">Shop ${escapeHtml(shop.name)} <span>→</span></a>
+          <a class="button button-dark" href="#/shop?shop=${encodeURIComponent(shop.id)}">Shop ${escapeHtml(shop.name)} <span>→</span></a>
         </article>`).join("")}
     </div>`;
 }

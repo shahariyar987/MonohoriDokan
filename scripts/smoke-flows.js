@@ -44,4 +44,27 @@ async function adminAndSession({ seller }) {
   check("session reports the seller's shop", session.data.shop?.name === "Sylhet Garden Co.");
 }
 
-module.exports = { customerFlow, adminAndSession };
+// Card payments store only the last four digits, and a card payment without them is refused.
+async function cardPaymentChecks() {
+  const email = `card${Date.now()}@example.com`;
+  const register = await call("POST", "/api/register", { body: { name: "Card Buyer", email, password: "CardPass123!" } });
+  const buyer = register.cookie;
+  await call("POST", "/api/bag", { cookie: buyer, body: { productId: "turmeric-1", quantity: 1 } });
+  const shipping = { recipient: "Card Buyer", phone: "01712345678", address: "House 2, Road 3", district: "Dhaka", division: "Dhaka", postalCode: "1205" };
+  const missing = await call("POST", "/api/checkout", { cookie: buyer, body: { shipping, paymentMethod: "card" } });
+  check("card checkout without last four digits is refused", missing.status === 400);
+  const paid = await call("POST", "/api/checkout", { cookie: buyer, body: { shipping, paymentMethod: "card", cardLast4: "4242" } });
+  check("card checkout records last four digits only", paid.status === 201 && paid.data.orders[0].payment === "Paid by card · ending 4242", paid.data.error || paid.data.orders?.[0]?.payment);
+
+  // The track page needs a single order; only its buyer may read it.
+  const orderId = paid.data.orders[0].id;
+  const own = await call("GET", `/api/orders/${encodeURIComponent(orderId)}`, { cookie: buyer });
+  check("buyer can open their own order for tracking", own.status === 200 && own.data.order.id === orderId);
+  const other = await call("POST", "/api/register", { body: { name: "Other Buyer", email: `other${Date.now()}@example.com`, password: "x1" } });
+  const stranger = await call("GET", `/api/orders/${encodeURIComponent(orderId)}`, { cookie: other.cookie });
+  check("another customer cannot read that order", stranger.status === 404);
+  const anon = await call("GET", `/api/orders/${encodeURIComponent(orderId)}`);
+  check("tracking an order needs login", anon.status === 401);
+}
+
+module.exports = { customerFlow, adminAndSession, cardPaymentChecks };

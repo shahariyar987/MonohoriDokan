@@ -18,11 +18,11 @@ export async function renderProduct(root, { id }) {
   let quantity = step;
 
   root.innerHTML = `
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Shop</a> / <span>${escapeHtml(product.category)}</span> / <span>${escapeHtml(product.name)}</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/shop">Shop</a> / <span>${escapeHtml(product.category)}</span> / <span>${escapeHtml(product.name)}</span></nav>
     <section class="product-detail">
       <div class="detail-image"><img src="${escapeHtml(product.image || PRODUCT_IMAGE_FALLBACK)}" alt="${escapeHtml(product.name)}" onerror="this.src='${PRODUCT_IMAGE_FALLBACK}'"></div>
       <div class="detail-info">
-        <p class="eyebrow">${escapeHtml(product.category)} · <a href="#/?shop=${encodeURIComponent(product.shop?.id || "")}">${escapeHtml(product.shop?.name || "")}</a></p>
+        <p class="eyebrow">${escapeHtml(product.category)} · <a href="#/shop?shop=${encodeURIComponent(product.shop?.id || "")}">${escapeHtml(product.shop?.name || "")}</a></p>
         <h1>${escapeHtml(product.name)}</h1>
         <p class="stars-line"><span class="stars">${starText(summary.rating)}</span> ${summary.rating} · ${summary.reviewCount} reviews</p>
         <div class="detail-price">${priceBlock(product)} <small>/ ${product.unit === "kg" ? "kg" : "piece"}</small></div>

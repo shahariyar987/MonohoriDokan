@@ -21,7 +21,7 @@ export async function renderAdmin(body) {
           <label>Seller name<input name="name" required minlength="2"></label>
           <label>Shop name<input name="shopName" required minlength="2"></label>
           <label>Email<input name="email" type="email" required></label>
-          <label>Temporary password (min 10 characters)<input name="password" type="password" minlength="10" required></label>
+          <label>Password<input name="password" type="password" required></label>
           <button class="button button-dark" type="submit">Create seller <span>+</span></button>
           <p id="seller-notice" class="notice" role="status"></p>
         </form>

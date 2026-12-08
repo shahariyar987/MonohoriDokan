@@ -14,9 +14,8 @@ export function renderAuth(root, { mode = "login", next = "#/account" } = {}) {
         </div>
         ${isRegister ? '<label>Your name<input name="name" autocomplete="name" required minlength="2"></label>' : ""}
         <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Password<input name="password" type="password" minlength="10" autocomplete="${isRegister ? "new-password" : "current-password"}" required></label>
+        <label>Password<input name="password" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}" required></label>
         <button class="button button-dark wide" type="submit">${isRegister ? "Create account" : "Sign in"} <span>→</span></button>
-        <p class="fine-print">Passwords need at least 10 characters.</p>
         <p id="auth-notice" class="notice" role="status"></p>
       </form>
     </section>`;
@@ -41,7 +40,7 @@ export function renderAuth(root, { mode = "login", next = "#/account" } = {}) {
 // Only in-app hashes are allowed, so the redirect cannot send people off-site.
 function safeNext(next, role) {
   if (typeof next === "string" && /^#\/[a-z0-9/?=&%._-]*$/i.test(next)) return next;
-  return role === "customer" ? "#/" : "#/account";
+  return role === "customer" ? "#/shop" : "#/account";
 }
 
 export function logout() {

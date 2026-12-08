@@ -1,8 +1,11 @@
 // Entry point: a small hash router. Each route renders into <main id="app">.
 import { $, state, loadSession, toast } from "./js/core.js";
 import { renderShop, renderSellers } from "./js/views-shop.js";
+import { renderWelcome } from "./js/views-welcome.js";
 import { renderProduct } from "./js/views-product.js";
 import { renderBag } from "./js/views-bag.js";
+import { renderCheckout } from "./js/views-checkout.js";
+import { renderTrack } from "./js/views-track.js";
 import { renderAuth } from "./js/views-auth.js";
 import { renderAccount } from "./js/views-account.js";
 
@@ -18,17 +21,20 @@ async function route() {
   const { segments, params } = parseHash();
   const [first, second] = segments;
   try {
-    if (!first) return await renderShop(root, params);
+    if (!first) return renderWelcome(root);
+    if (first === "shop") return await renderShop(root, params);
     if (first === "sale") return await renderShop(root, { ...params, sale: true });
     if (first === "sellers") return await renderSellers(root);
     if (first === "product") return await renderProduct(root, { id: decodeURIComponent(second || "") });
     if (first === "bag") return await renderBag(root);
+    if (first === "checkout") return await renderCheckout(root, { step: params.step || "address", orders: params.orders || "" });
+    if (first === "track") return await renderTrack(root, { id: params.order || "" });
     if (first === "login") return renderAuth(root, { mode: "login", next: params.next || "#/account" });
     if (first === "register") return renderAuth(root, { mode: "register", next: params.next || "#/account" });
     if (first === "account") return await renderAccount(root, { section: second, placed: params.placed || "", thread: params.thread });
     if (first === "orders") return await renderAccount(root, { section: "orders", placed: params.placed || "" });
     if (first === "help") return renderHelp(root);
-    root.innerHTML = '<p class="empty-state">That page does not exist. <a href="#/">Back to the shop</a>.</p>';
+    root.innerHTML = '<p class="empty-state">That page does not exist. <a href="#/shop">Back to the shop</a>.</p>';
   } catch (error) {
     root.innerHTML = `<p class="empty-state">${error.message}</p>`;
   }
