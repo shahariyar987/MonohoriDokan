@@ -67,4 +67,36 @@ async function cardPaymentChecks() {
   check("tracking an order needs login", anon.status === 401);
 }
 
-module.exports = { customerFlow, adminAndSession, cardPaymentChecks };
+// Recommendations: signals are recorded for customers only, the feedback popup keeps one answer per product,
+// and the recommendation endpoints respond for everyone.
+async function recommendationChecks() {
+  const anon = await call("POST", "/api/signals", { body: { type: "view", productId: "turmeric-1" } });
+  check("anonymous browsing is not recorded", anon.status === 202 && anon.data.recorded === false);
+
+  const reg = await call("POST", "/api/register", { body: { name: "Rec Buyer", email: `rec${Date.now()}@example.com`, password: "recpass1" } });
+  const buyer = reg.cookie;
+  const view = await call("POST", "/api/signals", { cookie: buyer, body: { type: "view", productId: "turmeric-1" } });
+  check("a customer view is recorded", view.status === 201 && view.data.recorded === true);
+  const search = await call("POST", "/api/signals", { cookie: buyer, body: { type: "search", query: "turmeric" } });
+  check("a customer search is recorded", search.status === 201);
+
+  const like = await call("POST", "/api/signals", { cookie: buyer, body: { type: "like", productId: "turmeric-1" } });
+  const dislike = await call("POST", "/api/signals", { cookie: buyer, body: { type: "dislike", productId: "turmeric-1" } });
+  check("feedback accepts like and dislike", like.status === 201 && dislike.status === 201);
+  const answered = await call("GET", "/api/signals/feedback/turmeric-1", { cookie: buyer });
+  check("popup remembers the answer (one per product)", answered.data.answered === true && answered.data.answer === "dislike");
+
+  const recs = await call("GET", "/api/recommendations", { cookie: buyer });
+  check("personal picks, trending and best sellers load", recs.status === 200 && Array.isArray(recs.data.forYou) && Array.isArray(recs.data.trending) && Array.isArray(recs.data.bestSellers));
+  check("signed-in customers get personalised picks", recs.data.personalised === true);
+  const guest = await call("GET", "/api/recommendations");
+  check("guests get trending and best sellers without personal picks", guest.status === 200 && guest.data.personalised === false);
+
+  const seller = await call("POST", "/api/login", { body: { email: "sylhet@lumina.local", password: "DemoPass123!" } });
+  const suggest = await call("GET", "/api/seller/suggestions", { cookie: seller.cookie });
+  check("seller gets discount suggestions", suggest.status === 200 && Array.isArray(suggest.data.suggestions));
+  const denied = await call("GET", "/api/seller/suggestions", { cookie: buyer });
+  check("customers cannot read seller suggestions", denied.status === 403);
+}
+
+module.exports = { customerFlow, adminAndSession, cardPaymentChecks, recommendationChecks };

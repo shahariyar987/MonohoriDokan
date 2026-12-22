@@ -2,6 +2,7 @@
 import { api, $, escapeHtml, money, toast, notice } from "./core.js";
 import { CATEGORIES, wireDiscountForm, discountRow } from "./views-seller-discounts.js";
 import { productRow } from "./views-seller-rows.js";
+import { suggestionsPanel, wireSuggestions } from "./views-seller-suggest.js";
 
 export async function renderSellerTools(body) {
   const [summary, products, discounts] = await Promise.all([
@@ -57,6 +58,9 @@ export async function renderSellerTools(body) {
     </div>`;
 
   const refresh = () => renderSellerTools(body);
+  const suggestHtml = await suggestionsPanel();
+  body.insertAdjacentHTML("beforeend", suggestHtml);
+  wireSuggestions(body, refresh);
   wireProductForm(body, refresh);
   wireDiscountForm(body, refresh);
   body.querySelectorAll("[data-stock]").forEach((input) => input.addEventListener("change", () => updateProduct(input.dataset.stock, { stock: Number(input.value) }, refresh)));

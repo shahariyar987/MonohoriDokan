@@ -1159,6 +1159,30 @@ s.price-was { color: #9a9f96; font-size: 13px; margin-left: 4px; }
 .story-block ol { margin: 0; padding-left: 20px; }
 .story-block li { margin-bottom: 8px; }
 
+/* Recommendations: shop rows, feedback popup, seller discount ideas */
+.rec-row { margin: 30px 0 8px; }
+.rec-row .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin-bottom: 14px; }
+.rec-row .section-head h2 { margin: 0; font: 400 24px var(--serif); }
+.rec-scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 230px); gap: 18px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity; }
+.rec-scroller .product-card { scroll-snap-align: start; }
+
+.feedback-popup { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: min(340px, calc(100% - 44px)); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 44px rgba(37, 44, 38, .22); padding: 18px 20px; opacity: 0; transform: translateY(14px); transition: opacity .25s ease, transform .25s ease; }
+.feedback-popup.show { opacity: 1; transform: none; }
+.feedback-title { margin: 0 0 4px; font-size: 15px; line-height: 1.4; padding-right: 22px; }
+.feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback-actions .button { padding: 10px 12px; font-size: 13px; }
+.feedback-close { position: absolute; top: 8px; right: 10px; border: 0; background: transparent; color: #73796f; font-size: 22px; cursor: pointer; }
+
+.suggest { margin-top: 30px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.suggest h2 { margin: 0 0 6px; font: 400 22px var(--serif); }
+.suggest-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.suggest-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 14px; }
+.suggest-list .button { padding: 9px 14px; font-size: 13px; }
+
+@media (max-width: 650px) {
+  .feedback-popup { right: 12px; left: 12px; bottom: 12px; width: auto; }
+}
+
 @media (max-width: 900px) {
   .product-detail, .checkout-layout, .seller-columns, .message-layout { grid-template-columns: 1fr; }
   .product-detail { gap: 26px; }

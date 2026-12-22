@@ -2,6 +2,7 @@
 import { state, api, $, escapeHtml, quantityLabel, stepFor, roundQuantity, starText, priceBlock, toast, notice, dateLabel, refreshBagCount } from "./core.js";
 import { productCard, PRODUCT_IMAGE_FALLBACK } from "./views-shop.js";
 import { renderReviewForm } from "./views-review.js";
+import { trackView, track, maybeAskFeedback } from "./signals.js";
 
 export async function renderProduct(root, { id }) {
   let data;
@@ -58,6 +59,8 @@ export async function renderProduct(root, { id }) {
   $("#qty-up", root).addEventListener("click", () => { quantity = Math.min(product.stock, roundQuantity(quantity + step)); refreshQty(); });
   $("#add-bag", root).addEventListener("click", () => addToBag({ root, product, quantity, step }));
   renderReviewForm(root, product);
+  trackView(product.id);
+  maybeAskFeedback(root, product);
 }
 
 // Adds the chosen quantity to the bag on the server. Login is required; the bag lives on the account.
@@ -73,6 +76,7 @@ async function addToBag({ root, product, quantity }) {
   }
   try {
     await api("/api/bag", { method: "POST", body: { productId: product.id, quantity: roundQuantity(quantity) } });
+    track("cart", { productId: product.id });
     await refreshBagCount();
     notice($("#bag-notice", root), `${quantityLabel(quantity, product.unit)} added to your bag.`);
     toast("Added to your bag.");

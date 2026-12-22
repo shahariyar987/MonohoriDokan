@@ -1,5 +1,22 @@
 // Public storefront: shop listing with filters, and the sellers page.
 import { state, api, $, escapeHtml, priceBlock, starText, toast } from "./core.js";
+import { trackSearch } from "./signals.js";
+
+// Recommendation rows: picked for you (signed in), trending, and best sellers.
+export async function recommendationRows() {
+  const data = await api("/api/recommendations").catch(() => null);
+  if (!data) return "";
+  const row = (title, subtitle, products) => products.length ? `
+    <section class="rec-row">
+      <div class="section-head"><h2>${title}</h2><span class="muted">${subtitle}</span></div>
+      <div class="rec-scroller">${products.map(productCard).join("")}</div>
+    </section>` : "";
+  return [
+    data.personalised ? row("Picked for you", "Based on what you have viewed, searched and liked", data.forYou) : "",
+    row("Trending now", "Most viewed and added to bags this week", data.trending),
+    row("Best sellers", "Bought the most across the marketplace", data.bestSellers)
+  ].join("");
+}
 
 export const PRODUCT_IMAGE_FALLBACK = "/images/placeholder.svg";
 
@@ -45,8 +62,12 @@ export async function renderShop(root, params = {}) {
       </select>
       <label class="check"><input type="checkbox" name="onSale" value="1" ${sale ? "checked" : ""}> On sale only</label>
     </form>
+    <div id="rec-slot"></div>
     <p id="result-count" class="result-count">Loading products…</p>
     <div id="product-grid" class="product-grid"></div>`;
+
+  // Recommendation rows load independently so the catalogue never waits on them.
+  recommendationRows().then((html) => { const slot = $("#rec-slot", root); if (slot) slot.innerHTML = html; });
 
   const form = $("#filters", root);
   const data = await api("/api/products");
@@ -66,7 +87,15 @@ export async function renderShop(root, params = {}) {
       ? result.products.map(productCard).join("")
       : '<p class="empty-state">No products match these filters yet. Try clearing a filter.</p>';
   };
-  form.addEventListener("input", () => load().catch((error) => toast(error.message, true)));
+  let searchTimer;
+  form.addEventListener("input", (event) => {
+    if (event.target.name === "q") {
+      // Record a search only after the visitor pauses typing, so each keystroke is not logged.
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => trackSearch(event.target.value), 900);
+    }
+    load().catch((error) => toast(error.message, true));
+  });
   form.addEventListener("change", () => load().catch((error) => toast(error.message, true)));
   form.addEventListener("submit", (event) => event.preventDefault());
   await load();
