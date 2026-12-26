@@ -1,5 +1,6 @@
 // Welcome page at "/": the project story, live marketplace numbers, and entry points into the shop.
 import { api, $, escapeHtml } from "./core.js";
+import { deliveryText } from "./order-money.js";
 
 export async function renderWelcome(root) {
   root.innerHTML = `
@@ -10,11 +11,22 @@ export async function renderWelcome(root) {
         <p class="page-lede">Lumina is a marketplace where small sellers across Bangladesh open their own shops. Sylhet tea, Rangpur turmeric, handwoven jute and everyday tableware, each listed by the seller who grew, made or chose it.</p>
         <div class="cta-row">
           <a class="button button-dark" href="#/shop">Browse the shop <span>→</span></a>
-          <a class="button" href="#/sellers">Meet the sellers <span>↗</span></a>
+          <a class="button" href="#/sell">Become a seller <span>↗</span></a>
         </div>
       </div>
       <div class="welcome-stats" id="welcome-stats" aria-live="polite">
         <div class="stat"><strong>…</strong><span>Loading the marketplace</span></div>
+      </div>
+    </section>
+
+    <section class="sell-band">
+      <div>
+        <h2>Make or grow something? Sell it here.</h2>
+        <p>Apply with your shop name and mobile number. After the admin approves you, sign in to add products, set prices and run discounts.</p>
+      </div>
+      <div class="cta-row">
+        <a class="button button-dark" href="#/sell">Register as a seller <span>→</span></a>
+        <a class="button" href="#/login?next=%23%2Faccount%2Fseller">Seller sign in <span>↗</span></a>
       </div>
     </section>
 
@@ -33,7 +45,7 @@ export async function renderWelcome(root) {
       </div>
       <div class="story-block">
         <h2>Our promise</h2>
-        <p>Prices are in taka. Weighed goods are sold by the quarter kilo. You pay on delivery.</p>
+        <p>Prices are in taka. Weighed goods are sold by the quarter kilo. Pay by card or on delivery. <span id="delivery-note"></span></p>
       </div>
     </section>`;
 
@@ -45,6 +57,7 @@ export async function renderWelcome(root) {
       <div class="stat"><strong>${stats.onSale}</strong><span>Currently on sale</span></div>
       <div class="stat"><strong>${stats.reviews}</strong><span>Customer reviews</span></div>
       <div class="category-links">${stats.categories.map((category) => `<a href="#/shop?category=${encodeURIComponent(category.name)}">${escapeHtml(category.name)} <span>${category.count}</span></a>`).join("")}</div>`;
+    $("#delivery-note", root).textContent = deliveryText(stats.fees);
   } catch {
     $("#welcome-stats", root).innerHTML = '<div class="stat"><strong>—</strong><span>Marketplace is unavailable right now</span></div>';
   }

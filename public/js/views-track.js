@@ -1,5 +1,6 @@
 // Track order: the four delivery stages, the items, and the delivery details.
 import { state, api, escapeHtml, money, quantityLabel, dateLabel } from "./core.js";
+import { orderMoneyLines } from "./order-money.js";
 import { signInPrompt } from "./views-bag.js";
 
 const STAGES = [
@@ -49,10 +50,11 @@ export async function renderTrack(root, { id = "" } = {}) {
       <aside class="checkout-card">
         <h2>Order summary</h2>
         <ul class="order-items">${order.items.map((item) => `<li>${escapeHtml(item.name)} — ${quantityLabel(item.quantity, item.unit)} × ${money(item.unitPrice)} = <strong>${money(item.lineTotal)}</strong></li>`).join("")}</ul>
-        <div class="order-total"><span>Total</span><strong>${money(order.total)}</strong></div>
+        ${orderMoneyLines(order)}
         <h2>Delivery</h2>
         <p class="muted">${escapeHtml(order.shipping.recipient)}<br>${escapeHtml(order.shipping.phone)}<br>${escapeHtml(order.shipping.address)}<br>${escapeHtml(order.shipping.district)}, ${escapeHtml(order.shipping.division)} ${escapeHtml(order.shipping.postalCode)}</p>
-        <a class="link-button" href="#/account/messages">Message the seller</a>
+        ${order.riderName ? `<p>Rider: <strong>${escapeHtml(order.riderName)}</strong>, <a href="tel:${escapeHtml(order.riderPhone)}">${escapeHtml(order.riderPhone)}</a></p>` : ""}
+        ${state.user.role === "customer" ? '<a class="link-button" href="#/account/messages">Message the seller</a>' : ""}
       </aside>
     </div>`;
 }

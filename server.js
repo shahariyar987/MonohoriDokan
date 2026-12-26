@@ -2,7 +2,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildInitialStore, loadOrCreateStore, writeStore } = require("./lib/store");
+const { buildInitialStore, loadOrCreateStore, writeStore, UPLOADS_DIR } = require("./lib/store");
 const { handleApi } = require("./lib/api");
 const { sendJson } = require("./lib/http");
 
@@ -28,8 +28,11 @@ function persist() {
 
 function serveStatic(url, response) {
   const requested = url.pathname === "/" ? "index.html" : decodeURIComponent(url.pathname.slice(1));
-  const filePath = path.resolve(PUBLIC, requested);
-  if (!filePath.startsWith(`${PUBLIC}${path.sep}`)) {
+  // Pictures uploaded by sellers live with the saved data; everything else is in public/.
+  const uploaded = requested.startsWith("uploads/");
+  const folder = uploaded ? UPLOADS_DIR : PUBLIC;
+  const filePath = path.resolve(folder, uploaded ? requested.slice("uploads/".length) : requested);
+  if (!filePath.startsWith(`${folder}${path.sep}`)) {
     response.writeHead(403);
     response.end("Forbidden");
     return;
@@ -40,7 +43,7 @@ function serveStatic(url, response) {
       response.end("Not found");
       return;
     }
-    response.writeHead(200, { "Content-Type": mimeTypes[path.extname(filePath)] || "application/octet-stream" });
+    response.writeHead(200, { "Content-Type": mimeTypes[path.extname(filePath)] || "application/octet-stream", "X-Content-Type-Options": "nosniff" });
     response.end(contents);
   });
 }

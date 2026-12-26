@@ -6,3 +6,10 @@
 4. **User's organization request:** “Create a new folder name project and move all project related data in that folder”
 5. **User's storefront update request:** “1)Now modification beings, firstly the font is too smal. make it to standard size(medium) . 2) Transfer all the things in bangladeshi presprective(in taka, quantity kg, shipping service). 2)Prepare a landing page”
 6. **Localization and UI scope:** Increase text to a comfortable medium reading size, use BDT pricing and kg increments for weight-based products while retaining whole pieces for other goods, add Bangladesh address and demo courier selection, and provide a landing page. Courier services are choices for the demo only unless a live integration is configured; do not imply real bookings or rates.
+7. **User's seller, admin, and rider request (made with Claude):** The user sent the repository link and a photo of a handwritten note, with the message: “https://codeload.github.com/shahariyar987/MonohoriDokan/zip/refs/heads/main atai agulan add kore zip kore daw”
+8. **What the handwritten note asked for:**
+   - Admin: a dashboard with total products, total shops/sellers, pending orders, and sellers' payments received from the buyer's card; administrative operations; the word “Rider”, circled.
+   - Register as seller: apply through a form; the admin approves; then the person can log in as a seller.
+   - Seller: a seller option on the landing page; add a product with name, details, price, picture, and quantity (stock); edit a product and its price; give a sale (discount).
+   - Money: delivery and operational charges are part of the final price. Total price minus the platform fee and the delivery fee is the seller's payment.
+9. **Choices the AI made where the note did not say:** a 5% platform fee; delivery of ৳60 in Dhaka division and ৳120 elsewhere; the buyer pays delivery on top of the item price; sellers are paid after delivery; a rider account that delivers orders assigned by the admin.

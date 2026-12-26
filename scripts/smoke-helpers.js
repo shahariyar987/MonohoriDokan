@@ -23,4 +23,4 @@ function finish() {
   process.exitCode = failed ? 1 : 0;
 }
 
-module.exports = { check, call, results, finish };
+module.exports = { BASE, check, call, results, finish };
