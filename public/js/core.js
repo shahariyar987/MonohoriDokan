@@ -59,6 +59,14 @@ export async function api(url, options = {}) {
   return data;
 }
 
+// Sends a picture as it is (not JSON) and returns its address on this site.
+export async function uploadImage(file) {
+  const response = await fetch("/api/seller/images", { method: "POST", headers: { "Content-Type": file.type || "application/octet-stream" }, body: file });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "The picture could not be uploaded.");
+  return data.image;
+}
+
 export async function loadSession() {
   const session = await api("/api/session");
   state.user = session.user;
@@ -93,6 +101,7 @@ export function renderHeader() {
     account.href = "#/login";
     account.setAttribute("aria-label", "Sign in");
   }
+  $("#nav-sell").hidden = Boolean(state.user && state.user.role !== "customer");
   $("#nav-bag").hidden = Boolean(state.user && state.user.role !== "customer");
 }
 

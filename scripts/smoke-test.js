@@ -1,6 +1,7 @@
 // End-to-end API check against a running server (node server.js). Usage: node scripts/smoke-test.js
 const { check, call, finish } = require("./smoke-helpers");
 const { customerFlow, adminAndSession, cardPaymentChecks, recommendationChecks } = require("./smoke-flows");
+const { sellerJourney } = require("./smoke-seller-flow");
 
 async function main() {
   const stats = await call("GET", "/api/stats");
@@ -40,6 +41,7 @@ async function main() {
   await cardPaymentChecks();
   await recommendationChecks();
   await adminAndSession({ seller });
+  await sellerJourney();
   finish();
 }
 

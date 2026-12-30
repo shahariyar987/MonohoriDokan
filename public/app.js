@@ -7,6 +7,7 @@ import { renderBag } from "./js/views-bag.js";
 import { renderCheckout } from "./js/views-checkout.js";
 import { renderTrack } from "./js/views-track.js";
 import { renderAuth } from "./js/views-auth.js";
+import { renderSell } from "./js/views-sell.js";
 import { renderAccount } from "./js/views-account.js";
 
 function parseHash() {
@@ -24,6 +25,7 @@ async function route() {
     if (!first) return renderWelcome(root);
     if (first === "shop") return await renderShop(root, params);
     if (first === "sale") return await renderShop(root, { ...params, sale: true });
+    if (first === "sell") return await renderSell(root);
     if (first === "sellers") return await renderSellers(root);
     if (first === "product") return await renderProduct(root, { id: decodeURIComponent(second || "") });
     if (first === "bag") return await renderBag(root);
@@ -46,8 +48,8 @@ function renderHelp(root) {
     <div class="help-grid">
       <article><h3>Browsing</h3><p>Anyone can browse, search, and read product details and reviews without signing in.</p></article>
       <article><h3>Buying</h3><p>Sign in or create an account to add items to your bag, check out, and review products you bought.</p></article>
-      <article><h3>Sellers</h3><p>Each seller has a shop. Sellers manage products and set discounts on one product, a category, or their whole shop.</p></article>
-      <article><h3>Orders</h3><p>Track each order from processing to delivered in your account, and pay on delivery.</p></article>
+      <article><h3>Sellers</h3><p>Each seller has a shop. Sellers manage products and set discounts on one product, a category, or their whole shop. To open one, <a href="#/sell">send an application</a>.</p></article>
+      <article><h3>Orders</h3><p>Track each order from processing to delivered in your account. Pay by card or on delivery.</p></article>
     </div>`;
 }
 

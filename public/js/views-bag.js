@@ -1,7 +1,8 @@
-﻿// Step 1 of checkout: the bag, saved on the customer account. Address and payment are in views-checkout.js.
+// Step 1 of checkout: the bag, saved on the customer account. Address and payment are in views-checkout.js.
 import { state, api, $, escapeHtml, money, quantityLabel, stepFor, roundQuantity, toast, refreshBagCount } from "./core.js";
 import { PRODUCT_IMAGE_FALLBACK } from "./views-shop.js";
 import { stepper } from "./checkout-state.js";
+import { deliveryText } from "./order-money.js";
 
 export async function renderBag(root) {
   if (!state.user) {
@@ -23,9 +24,10 @@ export async function renderBag(root) {
         <h2>Order summary</h2>
         <p class="muted">${bag.items.length} ${bag.items.length === 1 ? "item" : "items"} from ${new Set(bag.items.map((item) => item.product.shop?.name)).size || 0} ${new Set(bag.items.map((item) => item.product.shop?.name)).size === 1 ? "shop" : "shops"}</p>
         <div class="order-total"><span>Items subtotal</span><strong id="bag-total">${money(bag.total)}</strong></div>
+        ${empty ? "" : `<p class="fine-print">${deliveryText(bag.fees)} It is added at the next step.</p>`}
         ${empty
-          ? '<button class="button button-dark wide" type="button" disabled>Continue to address <span>â†’</span></button>'
-          : '<a class="button button-dark wide" href="#/checkout?step=address">Continue to address <span>â†’</span></a>'}
+          ? '<button class="button button-dark wide" type="button" disabled>Continue to address <span>→</span></button>'
+          : '<a class="button button-dark wide" href="#/checkout?step=address">Continue to address <span>→</span></a>'}
         <a class="link-button centered" href="#/shop">Keep shopping</a>
       </aside>
     </div>`;
@@ -46,9 +48,9 @@ export function drawItems(root, bag) {
         <img src="${escapeHtml(product.image || PRODUCT_IMAGE_FALLBACK)}" alt="" onerror="this.src='${PRODUCT_IMAGE_FALLBACK}'">
         <div>
           <h3>${escapeHtml(product.name)}</h3>
-          <p class="muted">${escapeHtml(product.shop?.name || "")} Â· ${money(product.price)} / ${product.unit === "kg" ? "kg" : "piece"}${product.discountPercent ? ` <span class="discount-badge">-${product.discountPercent}%</span>` : ""}</p>
+          <p class="muted">${escapeHtml(product.shop?.name || "")} · ${money(product.price)} / ${product.unit === "kg" ? "kg" : "piece"}${product.discountPercent ? ` <span class="discount-badge">-${product.discountPercent}%</span>` : ""}</p>
           <div class="qty-row small">
-            <button class="qty-button" data-change="${escapeHtml(product.id)}" data-qty="${roundQuantity(item.quantity - step)}" aria-label="Decrease">âˆ’</button>
+            <button class="qty-button" data-change="${escapeHtml(product.id)}" data-qty="${roundQuantity(item.quantity - step)}" aria-label="Decrease">−</button>
             <span class="qty-value">${quantityLabel(item.quantity, product.unit)}</span>
             <button class="qty-button" data-change="${escapeHtml(product.id)}" data-qty="${roundQuantity(item.quantity + step)}" aria-label="Increase" ${item.quantity + step > product.stock ? "disabled" : ""}>+</button>
             <button class="link-button" data-remove="${escapeHtml(product.id)}">Remove</button>
@@ -80,7 +82,7 @@ export function signInPrompt(title, text, next) {
   return `
     <section class="page-head"><p class="eyebrow">Account needed</p><h1>${title}</h1><p class="page-lede">${text}</p></section>
     <div class="cta-row">
-      <a class="button button-dark" href="#/login?next=${encodeURIComponent(next)}">Sign in <span>â†’</span></a>
-      <a class="button" href="#/register?next=${encodeURIComponent(next)}">Create an account <span>â†—</span></a>
+      <a class="button button-dark" href="#/login?next=${encodeURIComponent(next)}">Sign in <span>→</span></a>
+      <a class="button" href="#/register?next=${encodeURIComponent(next)}">Create an account <span>↗</span></a>
     </div>`;
 }

@@ -2,6 +2,7 @@
 import { api, $, escapeHtml, money, notice, refreshBagCount, state } from "./core.js";
 import { CARD_RULES, wireCardPreview, animateCardPayment, resetCardAnimation } from "./checkout-card.js";
 import { ADDRESS_RULES, DIVISIONS, draft, hasAddress, stepper } from "./checkout-state.js";
+import { quoteFor, quoteLines } from "./order-money.js";
 import { parcelScene } from "./parcel-animation.js";
 
 export async function renderCheckout(root, { step = "address", orders = "" } = {}) {
@@ -54,12 +55,13 @@ function renderAddress(root, bag) {
       <aside class="checkout-card">
         <h2>In this order</h2>
         <p class="muted">${bag.items.length} ${bag.items.length === 1 ? "item" : "items"} from ${shopCount} ${shopCount === 1 ? "shop" : "shops"}</p>
-        <div class="order-total"><span>Items subtotal</span><strong>${money(bag.total)}</strong></div>
+        <div id="address-quote">${quoteLines(bag, draft.shipping.division)}</div>
         <p class="fine-print">You choose how to pay in the next step.</p>
       </aside>
     </div>`;
 
   const form = $("#address-form", root);
+  form.elements.division.addEventListener("change", () => { $("#address-quote", root).innerHTML = quoteLines(bag, form.elements.division.value); });
   form.addEventListener("input", (event) => event.target.classList.remove("field-invalid"));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -133,7 +135,7 @@ function renderPayment(root, bag) {
           </div>
           <label>Name on card<input name="cardName" autocomplete="cc-name"></label>
         </div>
-        <div class="order-total"><span>Items subtotal</span><strong>${money(bag.total)}</strong></div>
+        <div class="order-total"><span>To pay</span><strong>${money(quoteFor(bag, shipping.division).total)}</strong></div>
         <button id="place-order" class="button button-dark wide pay-button" type="submit"><span class="pay-label">Place order</span> <span>→</span></button>
         <p id="payment-notice" class="notice" role="status"></p>
         <a class="link-button centered" href="#/checkout?step=address">← Back to address</a>
@@ -142,7 +144,7 @@ function renderPayment(root, bag) {
         <h2>Deliver to</h2>
         <p class="muted">${escapeHtml(shipping.recipient)}<br>${escapeHtml(shipping.phone)}<br>${escapeHtml(shipping.address)}<br>${escapeHtml(shipping.district)}, ${escapeHtml(shipping.division)} ${escapeHtml(shipping.postalCode)}</p>
         <a class="link-button" href="#/checkout?step=address">Change address</a>
-        <div class="order-total"><span>Items subtotal</span><strong>${money(bag.total)}</strong></div>
+        ${quoteLines(bag, shipping.division)}
         <p class="fine-print">Your order is split by shop, so each seller ships their own items.</p>
       </aside>
     </div>`;
@@ -154,7 +156,7 @@ function renderPayment(root, bag) {
     event.target.classList.remove("field-invalid");
     if (event.target.name === "paymentMethod") syncPayment(form);
   });
-  form.addEventListener("submit", (event) => placeOrder(event, root));
+  form.addEventListener("submit", (event) => placeOrder(event, root, quoteFor(bag, shipping.division).total));
   syncPayment(form);
 }
 
@@ -165,7 +167,7 @@ function syncPayment(form) {
   if (!isCard) resetCardAnimation();
 }
 
-async function placeOrder(event, root) {
+async function placeOrder(event, root, expectedTotal) {
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector("#place-order");
@@ -183,7 +185,7 @@ async function placeOrder(event, root) {
   button.disabled = true;
   button.classList.add("is-loading");
   button.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${isCard ? "Processing payment…" : "Placing your order…"}</span>`;
-  const body = { shipping: draft.shipping, paymentMethod: isCard ? "card" : "cod" };
+  const body = { shipping: draft.shipping, paymentMethod: isCard ? "card" : "cod", expectedTotal };
   if (isCard) body.cardLast4 = String(form.elements.cardNumber.value).replace(/\D/g, "").slice(-4);
 
   try {
@@ -229,7 +231,7 @@ async function renderDone(root, ordersParam) {
       <div class="success-mark" aria-hidden="true">
         <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="check-stroke" d="M5 13l4 4L19 7"/></svg>
       </div>
-      <h1>Payment done. <em>Ready to ship.</em></h1>
+      <h1>${orders.some((order) => order.payment === "Cash on delivery") ? "Order placed." : "Payment done."} <em>Ready to ship.</em></h1>
       <p class="page-lede">${ids.length ? `Order${ids.length > 1 ? "s" : ""} ${ids.map(escapeHtml).join(", ")} confirmed.` : "Your order is confirmed."} The seller packs it next, and you can follow every step on the tracking page.</p>
       ${parcelScene()}
       <div class="done-orders">${orders.map((order) => `

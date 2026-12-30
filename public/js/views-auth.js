@@ -1,4 +1,4 @@
-// Sign in and create customer accounts. Sellers and admins are created by the platform.
+// Sign in and create customer accounts. Sellers apply from the Sell page (views-sell.js).
 import { state, api, $, notice, toast, loadSession } from "./core.js";
 
 export function renderAuth(root, { mode = "login", next = "#/account" } = {}) {
@@ -16,6 +16,7 @@ export function renderAuth(root, { mode = "login", next = "#/account" } = {}) {
         <label>Email<input name="email" type="email" autocomplete="email" required></label>
         <label>Password<input name="password" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}" required></label>
         <button class="button button-dark wide" type="submit">${isRegister ? "Create account" : "Sign in"} <span>→</span></button>
+        <p class="fine-print">Want to open a shop? <a href="#/sell">Register as a seller</a></p>
         <p id="auth-notice" class="notice" role="status"></p>
       </form>
     </section>`;

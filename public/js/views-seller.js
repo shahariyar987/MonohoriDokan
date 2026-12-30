@@ -1,47 +1,39 @@
 // Seller console: shop summary and product management. Discounts are in views-seller-discounts.js.
-import { api, $, escapeHtml, money, toast, notice } from "./core.js";
+import { api, $, escapeHtml, money, toast } from "./core.js";
 import { CATEGORIES, wireDiscountForm, discountRow } from "./views-seller-discounts.js";
 import { productRow } from "./views-seller-rows.js";
 import { suggestionsPanel, wireSuggestions } from "./views-seller-suggest.js";
+import { productForm, wireProductForm } from "./views-seller-form.js";
 
-export async function renderSellerTools(body) {
+export async function renderSellerTools(body, editingId = null) {
   const [summary, products, discounts] = await Promise.all([
     api("/api/seller/summary"),
     api("/api/seller/products"),
     api("/api/seller/discounts")
   ]);
+  const editing = products.products.find((item) => item.id === editingId) || null;
+  const { payments, settings } = summary;
   body.innerHTML = `
     <div class="stat-row">
       <div class="stat"><strong>${summary.productCount}</strong><span>Products</span></div>
       <div class="stat"><strong>${summary.orderCount}</strong><span>Orders</span></div>
-      <div class="stat"><strong>${money(summary.revenue)}</strong><span>Revenue</span></div>
+      <div class="stat"><strong>${money(payments.sellerPayments)}</strong><span>Your payment so far</span></div>
+      <div class="stat"><strong>${money(payments.readyToPay)}</strong><span>Waiting to be paid</span></div>
+      <div class="stat"><strong>${money(payments.paidOut)}</strong><span>Paid to you</span></div>
       <div class="stat"><strong>${summary.lowStock.length}</strong><span>Low stock</span></div>
     </div>
+    <p class="muted">Your payment is the order total minus the delivery fee and the ${settings.platformFeePercent}% platform fee. It is paid after delivery.</p>
     <div class="seller-columns">
       <section>
         <h2>Your products</h2>
         <div class="table-wrap"><table class="table">
-          <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Offer</th></tr></thead>
-          <tbody>${products.products.map(productRow).join("") || '<tr><td colspan="4">No products yet.</td></tr>'}</tbody>
+          <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Offer</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>${products.products.map(productRow).join("") || '<tr><td colspan="5">No products yet.</td></tr>'}</tbody>
         </table></div>
-        <form id="new-product" class="stack-form">
-          <h3>Add a product</h3>
-          <label>Name<input name="name" required maxlength="100"></label>
-          <div class="form-row">
-            <label>Category<select name="category">${CATEGORIES.map((item) => `<option>${item}</option>`).join("")}</select></label>
-            <label>Price (৳)<input name="price" type="number" min="1" step="1" required></label>
-          </div>
-          <div class="form-row">
-            <label>Sell by<select name="unit"><option value="piece">Piece</option><option value="kg">Kilogram (kg)</option></select></label>
-            <label>Stock<input name="stock" type="number" min="0" step="1" required></label>
-          </div>
-          <label>Description<input name="description" required maxlength="240"></label>
-          <button class="button button-dark" type="submit">Add product <span>+</span></button>
-          <p id="product-notice" class="notice" role="status"></p>
-        </form>
+        ${productForm(editing, settings)}
       </section>
       <section>
-        <h2>Discounts</h2>
+        <h2>Give a sale (discount)</h2>
         <form id="new-discount" class="stack-form">
           <label>Apply to<select name="scope"><option value="product">One product</option><option value="category">A category</option><option value="shop">Whole shop</option></select></label>
           <label data-only="product">Product<select name="productId">${products.products.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`).join("")}</select></label>
@@ -58,29 +50,16 @@ export async function renderSellerTools(body) {
     </div>`;
 
   const refresh = () => renderSellerTools(body);
-  const suggestHtml = await suggestionsPanel();
+const suggestHtml = await suggestionsPanel();
   body.insertAdjacentHTML("beforeend", suggestHtml);
   wireSuggestions(body, refresh);
-  wireProductForm(body, refresh);
+  wireProductForm(body, editing, { onSaved: refresh, onCancel: refresh });
+  if (editing) $("#product-form", body).scrollIntoView({ block: "center" });
+  body.querySelectorAll("[data-edit-product]").forEach((button) => button.addEventListener("click", () => renderSellerTools(body, button.dataset.editProduct).catch((error) => toast(error.message, true))));
   wireDiscountForm(body, refresh);
   body.querySelectorAll("[data-stock]").forEach((input) => input.addEventListener("change", () => updateProduct(input.dataset.stock, { stock: Number(input.value) }, refresh)));
   body.querySelectorAll("[data-price]").forEach((input) => input.addEventListener("change", () => updateProduct(input.dataset.price, { price: Number(input.value) }, refresh)));
   body.querySelectorAll("[data-delete-product]").forEach((button) => button.addEventListener("click", () => removeProduct(button.dataset.deleteProduct, refresh)));
-}
-
-function wireProductForm(body, refresh) {
-  const form = $("#new-product", body);
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const values = Object.fromEntries(new FormData(form));
-    try {
-      await api("/api/seller/products", { method: "POST", body: { ...values, price: Number(values.price), stock: Number(values.stock) } });
-      toast("Product added.");
-      await refresh();
-    } catch (error) {
-      notice($("#product-notice", body), error.message, true);
-    }
-  });
 }
 
 async function updateProduct(id, change, refresh) {

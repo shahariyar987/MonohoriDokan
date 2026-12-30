@@ -1,4 +1,3 @@
-# Development prompts log
 
 1. “Its the description, initiate everything, keep a local storage at "D:\10th\Ai Literacy" naming as repo. strt that, ill guide u while need.” //attached the pdf
 2. Build a full-stack e-commerce platform for a niche/business model, including customer/admin or seller accounts, searchable and filterable catalog, cart, checkout and payment, order history and delivery tracking, seller product and inventory management, and buyer/seller/support messaging. Aim for responsive usability, fast pages, hashed passwords, HTTPS for transactions, reliable error handling/backups, and scalable structure. Deliver source code, README setup instructions and a headlining-feature description, and a prompts log. The student-defined headlining feature was left undecided.
@@ -50,4 +49,11 @@ create this type animation and impli now
 smart recomandation system , depending on previous puchce history, searching and interest(while browsing often a popup will ask for user experience, is he liked the product)  the proect will show product according to usser experience.
 in shops section, it will show treanding products, popular sell, which product should be dicounted for growing up sell. 
 imply that
-18. 
+18. - Admin: a dashboard with total products, total shops/sellers, pending orders, and sellers' payments received from the buyer's card; administrative operations; the word “Rider”, circled.
+   - Register as seller: apply through a form; the admin approves; then the person can log in as a seller.
+   - Seller: a seller option on the landing page; add a product with name, details, price, picture, and quantity (stock); edit a product and its price; give a sale (discount).
+   - Money: delivery and operational charges are part of the final price. Total price minus the platform fee and the delivery fee is the seller's payment.
+
+19.  a 5% platform fee; delivery of ৳60 in Dhaka division and ৳120 elsewhere; the buyer pays delivery on top of the item price; sellers are paid after delivery; a rider account that delivers orders assigned by the admin.
+
+
