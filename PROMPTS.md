@@ -1,7 +1,7 @@
 
-1. “Its the description, initiate everything, keep a local storage at "D:\10th\Ai Literacy" naming as repo. strt that, ill guide u while need.” //attached the pdf
+1. “Its the description, initiate everything, keep a local storage at "D:****************" naming as repo. strt that, ill guide u while need.” //attached the pdf
 2. Build a full-stack e-commerce platform for a niche/business model, including customer/admin or seller accounts, searchable and filterable catalog, cart, checkout and payment, order history and delivery tracking, seller product and inventory management, and buyer/seller/support messaging. Aim for responsive usability, fast pages, hashed passwords, HTTPS for transactions, reliable error handling/backups, and scalable structure. Deliver source code, README setup instructions and a headlining-feature description, and a prompts log. The student-defined headlining feature was left undecided.
-3. Inspect and preserve existing files; if the workspace is empty, choose a maintainable full-stack stack and implement a polished, runnable MVP with meaningful persistence. Use safe local/demo payment unless real provider credentials/configuration exist; never add secrets. Do not claim production security, compliance, or real payment processing without evidence. Keep the headline feature explicitly provisional, validate the app, and report assumptions and consequential choices. Do not create a pull request unless asked.
+3. Inspect and preserve existing files ,,,implement a polished, runnable MVP with meaningful persistence. Use safe local/demo payment unless real provider credentials/configuration exist; never add secrets. Do not claim production security, compliance, or real payment processing without evidence. Keep the headline feature explicitly provisional, validate the app, and report assumptions and consequential choices. Do not create a pull request unless asked.
 4.  “Create a new folder name project and move all project related data in that folder”
 5. Now modification beings, firstly the font is too smal. make it to standard size(medium) . 
 6. Transfer all the things in bangladeshi presprective(in taka, quantity kg, shipping service). 
@@ -55,5 +55,4 @@ imply that
    - Money: delivery and operational charges are part of the final price. Total price minus the platform fee and the delivery fee is the seller's payment.
 
 19.  a 5% platform fee; delivery of ৳60 in Dhaka division and ৳120 elsewhere; the buyer pays delivery on top of the item price; sellers are paid after delivery; a rider account that delivers orders assigned by the admin.
-
-
+20. 
